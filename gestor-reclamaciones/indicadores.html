@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Indicadores · Gestor de Reclamaciones</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#3b0f0f" />
+  <link rel="icon" href="../assets/favicon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/base.css?v=2026.12.10b" />
+  <link rel="stylesheet" href="../css/gestor.css?v=2026.12.10b" />
+</head>
+<!-- GR · Indicadores. Shell = mat-toolbar + mat-sidenav en Angular -->
+<body class="gr" data-gr="indicadores">
+  <header class="gr-top">
+    <button type="button" class="gr-burger" data-gr-menu aria-label="Menú"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="gr-brand" href="bandeja.html" title="Gestor de Reclamaciones"><img src="../assets/logo-fvca.png" alt="Ferrovías Central Andina S.A." /></a>
+    <!-- Selector de libro: solo los libros marcados en el rol del usuario (SigOne › Roles) -->
+    <label class="gr-libro" id="grLibro"><small>Libro</small><i aria-hidden="true"></i><select aria-label="Libro de reclamaciones"></select><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></label>
+    <span class="gr-top__sp"></span>
+    <!-- Menú del usuario: al hacer clic → Cambiar contraseña y Cerrar sesión (mat-menu) -->
+    <div class="gr-user">
+      <button type="button" class="gr-user__btn" id="grUserBtn" aria-haspopup="menu" aria-expanded="false" aria-controls="grUserMenu">
+        <span class="gr-user__av" id="grAv">—</span><span class="gr-user__txt"><b id="grName">—</b><small id="grRol">—</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="gr-umenu" id="grUserMenu" role="menu" hidden>
+        <div class="gr-umenu__head"><span class="gr-user__av" data-av>—</span><span><b data-name>—</b><small data-user>—</small></span></div>
+        <button type="button" role="menuitem" class="is-out" data-gr-out><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg><span>Cerrar sesión</span></button>
+        <p class="gr-umenu__note">La contraseña la restablece el administrador en Intranet › Configuración › Usuarios.</p>
+      </div>
+    </div>
+  </header>
+  <aside class="gr-side" aria-label="Menú del gestor">
+    <p class="gr-side__title"><small>Intranet</small>Gestor de Reclamaciones</p>
+    <h3>Opciones</h3>
+    <nav class="gr-nav">
+      <a href="bandeja.html" data-nav="bandeja"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h5l2 3h4l2-3h5"/><path d="M5 5h14l2 8v6H3v-6z"/></svg><span>Bandeja de reclamos</span><em id="grCount">0</em></a>
+      <a href="indicadores.html" data-nav="indicadores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Indicadores</span></a>
+    </nav>
+    <p class="gr-side__note">En el gestor <b>solo se atienden</b> los reclamos. Plazos, feriados, estados, avisos, correos y reenvíos se configuran en la <b>Intranet › Configuración › Gestor Web › Gestor de Reclamaciones</b> (Plazos y feriados, Estados y avisos, Correos y reenvíos; el libro sale del sitio elegido).</p>
+  </aside>
+  <main class="gr-main" id="grMain" aria-live="polite"></main>
+  <div class="gr-toast" id="grToast" role="status"></div>
+  <script src="../js/reclamos-data.js?v=2026.12.10b"></script>
+  <script src="../js/gr-auth.js?v=2026.12.10b"></script>
+  <script src="../js/gestor.js?v=2026.12.10b"></script>
+</body>
+</html>
